@@ -34,6 +34,20 @@ void main() {
     expect(engine.resolveCalls, 0);
   });
 
+  test('YouTube links never start analysis or a download', () async {
+    for (final link in [
+      'https://www.youtube.com/watch?v=test',
+      'https://youtu.be/test',
+      'https://m.youtube.com/shorts/test',
+    ]) {
+      await controller.resolve(link);
+      expect(state().status, DownloadStatus.failed);
+      expect(state().preview, isNull);
+    }
+    expect(engine.resolveCalls, 0);
+    expect(engine.downloadCalls, 0);
+  });
+
   test('resolves real metadata through the injected engine', () async {
     await controller.resolve(testPreview.sourceUrl.toString());
     expect(state().status, DownloadStatus.ready);
@@ -158,7 +172,7 @@ void main() {
   );
 
   test('an interrupted analysis is offered again, never relaunched', () async {
-    const savedUrl = 'https://www.youtube.com/watch?v=test';
+    const savedUrl = 'https://www.reddit.com/r/test/comments/abc123/video/';
     final store = _MemorySessionStore(savedUrl);
     final restoredContainer = ProviderContainer(
       overrides: [

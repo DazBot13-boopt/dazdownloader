@@ -397,7 +397,7 @@ class MediaBridge(
 
     private fun request(url: String): YoutubeDLRequest = YoutubeDLRequest(url).apply {
         addOption("--ignore-config")
-        MediaUrls.extractorOverride(url)?.let { addOption("--use-extractors", it) }
+        addOption("--use-extractors", MediaUrls.extractorOverride(url) ?: MediaSourcePolicy.DEFAULT_EXTRACTORS)
         addOption("--no-playlist")
         // Bound collection extraction, then explicitly reject collection metadata.
         addOption("--playlist-items", "1")
@@ -416,12 +416,13 @@ class MediaBridge(
         if (MediaUrls.isTiktokPhotoPost(url)) throw MediaFailure("tiktok_photo_post",
             "Cette publication TikTok est un carrousel de photos. Loady télécharge les vidéos.")
         runtime.ensure(task)
-        val request = request(url).apply {
+        val request = request(RedditLinks.resolve(url, task::checkActive)).apply {
             addOption("--dump-single-json")
             addOption("--skip-download")
         }
         val response = YoutubeDL.execute(request, task.processId, false, null)
         task.checkActive()
+        if (MediaUrls.isReddit(url)) MediaSourcePolicy.requireRedditMedia(org.json.JSONObject(response.out))
         val catalog = MediaCatalog.parse(response.out)
         cache(url, catalog)
         return catalog.toMap() + mapOf("engineVersion" to runtime.version)
@@ -456,14 +457,14 @@ class MediaBridge(
             task.checkActive()
             runtime.ensure(task)
             FFmpeg.init(activity.applicationContext)
-            val request = request(url).apply {
+            val request = request(RedditLinks.resolve(url, task::checkActive)).apply {
                 addOption("--no-simulate")
                 addOption("--newline")
                 addOption("--no-mtime")
                 addOption("--no-overwrites")
                 addOption("--continue")
                 addOption("--part")
-                addOption("--match-filter", "!is_live")
+                addOption("--match-filter", MediaSourcePolicy.DOWNLOAD_FILTER)
                 addOption("-f", format.selector)
                 addOption("-o", File(directory, "media.%(ext)s").absolutePath)
                 if (format.extension == "mp3") {
@@ -565,8 +566,11 @@ class MediaBridge(
             return MediaFailure("cancelled", "Téléchargement annulé.")
         if (error is MediaFailure) return error
         val message = error.message.orEmpty().lowercase()
+        if (error is SecurityException) return MediaFailure("permission_denied", "Android a refusé l’accès au stockage.")
+        if ("no space left" in message || "enospc" in message) return MediaFailure("storage_full", "Le stockage est plein. Libère de l’espace et réessaie.")
         val host = runCatching { java.net.URI(url.orEmpty()).host }.getOrNull().orEmpty()
         if (host == "instagram.com" || host.endsWith(".instagram.com")) return InstagramErrors.classify(message)
+        if (url != null && MediaUrls.isReddit(url)) return RedditErrors.classify(message)
         return when {
             "no space left" in message || "enospc" in message -> MediaFailure("storage_full", "Le stockage est plein. Libère de l’espace et réessaie.")
             error is SecurityException -> MediaFailure("permission_denied", "Android a refusé l’accès au stockage.")

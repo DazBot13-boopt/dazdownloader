@@ -68,7 +68,7 @@ void main() {
 
     await tester.enterText(
       find.byType(TextField),
-      'https://www.youtube.com/watch?v=test',
+      'https://www.reddit.com/r/test/comments/abc123/video/',
     );
     await tester.tap(find.text('Analyser le lien'));
     await tester.pump();

@@ -67,7 +67,7 @@ void main() {
     await Future.microtask(() {}); // flush unawaited fire-and-forget calls
     expect(
       analytics.events,
-      contains('url_analyzed:www.youtube.com:restored=false'),
+      contains('url_analyzed:www.reddit.com:restored=false'),
     );
   });
 
@@ -100,8 +100,8 @@ void main() {
     expect(
       analytics.events,
       containsAllInOrder([
-        'download_started:www.youtube.com:mp4-720',
-        'download_success:www.youtube.com:mp4-720:4096',
+        'download_started:www.reddit.com:mp4-720',
+        'download_success:www.reddit.com:mp4-720:4096',
       ]),
     );
   });

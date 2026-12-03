@@ -73,6 +73,15 @@ void main() {
     expect(launcher.launched, ['com.twitter.android']);
   });
 
+  testWidgets('Reddit replaces YouTube and opens the installed Reddit app', (
+    tester,
+  ) async {
+    final launcher = _FakeLauncher({'com.reddit.frontpage': 'Reddit'});
+    await tapPlatform(tester, launcher, 'Reddit');
+    expect(find.text('YouTube'), findsNothing);
+    expect(launcher.launched, ['com.reddit.frontpage']);
+  });
+
   testWidgets('both editions installed: asks which one to open', (
     tester,
   ) async {

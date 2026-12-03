@@ -6,23 +6,23 @@ import 'package:dazdownloader/features/download/domain/media_url_parser.dart';
 void main() {
   test('normalizes public network URLs to HTTPS and removes fragments', () {
     expect(
-      MediaUrlParser.parse('http://youtu.be/abc#fragment').toString(),
-      'https://youtu.be/abc',
+      MediaUrlParser.parse('http://redd.it/abc#fragment').toString(),
+      'https://redd.it/abc',
     );
-    expect(MediaUrlParser.parse('https://youtube.com:9000/watch?v=a'), isNull);
+    expect(MediaUrlParser.parse('https://reddit.com:9000/comments/abc'), isNull);
     expect(
-      MediaUrlParser.parse('https://user:pass@youtube.com/watch?v=a'),
+      MediaUrlParser.parse('https://user:pass@reddit.com/comments/abc'),
       isNull,
     );
     expect(
-      MediaUrlParser.parse('https://youtube.com.evil.example/watch?v=a'),
+      MediaUrlParser.parse('https://reddit.com.evil.example/comments/abc'),
       isNull,
     );
   });
 
   test('detects supported platform URLs', () {
     expect(
-      MediaUrlParser.parse('https://www.youtube.com/watch?v=dQw4w9WgXcQ'),
+      MediaUrlParser.parse('https://www.reddit.com/r/test/comments/abc123/video/'),
       isNotNull,
     );
     expect(
@@ -63,6 +63,31 @@ void main() {
     expect(MediaUrlParser.parse('file:///tmp/video.mp4'), isNull);
   });
 
+  test('accepts public Reddit post and share links', () {
+    for (final link in [
+      'https://www.reddit.com/r/videos/comments/abc123/title/',
+      'https://old.reddit.com/comments/abc123/',
+      'https://www.reddit.com/r/videos/s/share123',
+      'https://redd.it/abc123',
+      'https://v.redd.it/native123',
+    ]) {
+      final uri = MediaUrlParser.parse(link);
+      expect(uri, isNotNull, reason: link);
+      expect(MediaUrlParser.platformFor(uri!), MediaPlatform.reddit);
+    }
+  });
+
+  test('YouTube and its short and embedded links are unsupported', () {
+    for (final link in [
+      'https://www.youtube.com/watch?v=test',
+      'https://youtu.be/test',
+      'https://m.youtube.com/shorts/test',
+      'https://www.youtube-nocookie.com/embed/test',
+    ]) {
+      expect(MediaUrlParser.parse(link), isNull, reason: link);
+    }
+  });
+
   test('each platform card opens an address Loady itself recognises', () {
     for (final platform in MediaPlatform.values) {
       expect(platform.homeUrl.scheme, 'https');
@@ -73,7 +98,7 @@ void main() {
   test('error messages name every supported platform', () {
     expect(
       supportedPlatformsLabel,
-      'YouTube, TikTok, Instagram, Snapchat, X, Facebook, Pinterest ou Threads',
+      'Reddit, TikTok, Instagram, Snapchat, X, Facebook, Pinterest ou Threads',
     );
   });
 }

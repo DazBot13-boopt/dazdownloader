@@ -14,7 +14,7 @@ void main() {
       final messenger = tester.binding.defaultBinaryMessenger;
       const methods = MethodChannel('dazdownloader/media');
       const events = MethodChannel('dazdownloader/media/progress');
-      const url = 'https://www.youtube.com/watch?v=test';
+      const url = 'https://www.reddit.com/r/test/comments/abc123/video/';
       const message =
           'Le moteur Android n’a pas pu démarrer (ExceptionInInitializerError). '
           'Envoie une capture de ce message avec le modèle du téléphone.';

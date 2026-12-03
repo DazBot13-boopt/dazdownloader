@@ -3,7 +3,7 @@
 Statut : **à exécuter sur appareil**. Les tests automatisés ne prouvent pas
 qu'une plateforme accepte actuellement un lien.
 
-Version visée : `1.16.0+41` ou plus récente.
+Version visée : `1.17.0+44` ou plus récente.
 
 ## Préparation
 
@@ -34,7 +34,7 @@ Toutes les lignes sont encore **non vérifiées sur appareil**.
 
 | Plateforme | Aperçu réel | Vidéo enregistrée et lisible | MP3 si audio présent |
 | --- | --- | --- | --- |
-| YouTube / youtu.be / Shorts | À tester | À tester | À tester |
+| Reddit / redd.it / v.redd.it (vidéo native publique) | À tester | À tester | À tester |
 | TikTok / lien court vm.tiktok.com | À tester | À tester | À tester |
 | Instagram Reel | À tester | À tester | À tester |
 | Snapchat Spotlight public | À tester | À tester | À tester |
@@ -51,7 +51,7 @@ Toutes les lignes sont encore **non vérifiées sur appareil**.
 - MP4 téléchargé et lisible ; WebM lisible avec un lecteur compatible
   (MP4/WebM sont des conteneurs, le lecteur doit gérer les codecs).
 - Flux séparés (DASH/HLS) : fichier final avec image **et son**.
-- Piste audio dans la langue originale (vidéo YouTube avec doublages).
+- Piste audio de la vidéo conservée après fusion des flux séparés.
 - MP3 réellement converti, pas simplement renommé.
 - Succès affiché seulement après transfert, conversion/fusion et enregistrement.
 - Fichier non vide et ouvrable dans `Download/Loady` ou dans le dossier
@@ -80,6 +80,16 @@ Toutes les lignes sont encore **non vérifiées sur appareil**.
   seule fois.
 - « Redémarrer le moteur et réessayer » depuis un écran d'erreur.
 - « Copier le diagnostic » : ne contient ni lien ni cookie.
+
+## Remplacement de YouTube par Reddit
+
+- Reddit apparaît à la place de YouTube ; toucher la carte ouvre Reddit si installé.
+- Liens Reddit `/comments/`, `redd.it`, partages `/s/` et vidéos `v.redd.it` : tester séparément.
+- Vérifier un MP4 avec son et l’extraction MP3 lorsque la vidéo possède une piste audio.
+- Les liens YouTube, Shorts et `youtu.be` sont refusés avant analyse.
+- Une publication Reddit qui renvoie vers YouTube ou un autre hébergeur est refusée.
+- En cas de 403, 429 ou demande de connexion Reddit : erreur explicite, aucun faux succès.
+- L’accès Reddit depuis l’environnement de développement a été refusé en 403 le 3 décembre 2026 ; la recette sur téléphone reste nécessaire.
 
 ## Fonctions de l'app
 

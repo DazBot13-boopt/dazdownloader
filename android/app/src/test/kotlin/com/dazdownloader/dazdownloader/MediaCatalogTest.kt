@@ -243,7 +243,7 @@ class MediaCatalogTest {
     }
 
     @Test fun onlyHttpsUrlsOfTheSixPlatformsAreAccepted() {
-        for (url in listOf("https://youtu.be/abc", "https://m.youtube.com/watch?v=abc",
+        for (url in listOf("https://redd.it/abc", "https://m.reddit.com/comments/abc/",
             "https://vm.tiktok.com/abc", "https://instagram.com/reel/abc",
             "https://snapchat.com/spotlight/abc", "https://x.com/a/status/1",
             "https://fb.watch/abc")) assertEquals(url, MediaUrls.validate(url))

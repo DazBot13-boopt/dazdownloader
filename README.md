@@ -4,7 +4,8 @@ Application Android (Flutter + Kotlin) qui télécharge en local les **vidéos
 publiques** et leur audio. Pas de compte, pas de serveur Loady, pas de
 synchronisation cloud.
 
-Version actuelle : `1.16.2+43` (voir `pubspec.yaml`). La correction des liens
+Version du code : `1.17.0+44` (voir `pubspec.yaml`), en préparation pour un
+APK de test Reddit. La release publique reste 1.16.2 ; sa correction des liens
 Snapchat Spotlight a été validée sur téléphone le 3 décembre 2026.
 
 > Le dépôt, le package et certains identifiants techniques portent encore
@@ -14,7 +15,7 @@ Snapchat Spotlight a été validée sur téléphone le 3 décembre 2026.
 
 ## Fonctionnalités
 
-- Plateformes reconnues : **YouTube, TikTok, Instagram, Snapchat, X, Facebook,
+- Plateformes reconnues : **Reddit, TikTok, Instagram, Snapchat, X, Facebook,
   Pinterest, Threads**. Reconnaître un domaine ne garantit pas que tous ses
   contenus sont téléchargeables : cela dépend des extracteurs yt-dlp et des
   restrictions de chaque plateforme.
@@ -22,8 +23,15 @@ Snapchat Spotlight a été validée sur téléphone le 3 décembre 2026.
   refusés avec un message explicite. Playlists, publications multi-médias,
   directs en cours et contenus protégés (DRM) sont refusés ; les replays
   terminés sont acceptés.
-- Formats proposés : **MP4**, **WebM** (surtout YouTube, parfois seul format
-  au-delà de 1080p) et **MP3**. Seules les résolutions réellement disponibles
+- **Reddit** : vidéos natives publiques sans compte, liens de publications,
+  liens courts `redd.it`, partages `/s/` et vidéos `v.redd.it`. Les publications
+  renvoyant vers un autre hébergeur sont refusées. Un refus anonyme de Reddit
+  (403, 429 ou connexion requise) est affiché explicitement ; l'accès depuis
+  l'environnement de développement était refusé le 3 décembre 2026 et reste
+  à valider sur téléphone.
+- **YouTube n'est plus pris en charge**, y compris ses liens courts, Shorts
+  et les vidéos YouTube intégrées à une publication d'une autre plateforme.
+- Formats proposés : **MP4** (H.264 privilégié) et **MP3**. Seules les résolutions réellement disponibles
   sont proposées ; la taille n'est affichée que si elle est connue.
 - La piste audio **originale** est conservée (pas de piste doublée).
 - Lien collé, bouton « coller », ou partage Android d'un lien texte vers Loady.
@@ -58,7 +66,7 @@ se fermait au démarrage ; la cause exacte n'a pas été identifiée.
 2. **Analyse** : yt-dlp lit les métadonnées sans télécharger
    (`--dump-single-json --skip-download`, délai max 120 s).
 3. **Tri des formats** (`MediaCatalog.kt`) : piste audio originale, association
-   vidéo + audio compatible (M4A pour MP4, Opus/WebM pour WebM), aucune vidéo
+   vidéo + audio compatible (M4A/AAC pour MP4), aucune vidéo
    muette par erreur, une option par résolution et conteneur, plus une option MP3.
    Les 8 dernières analyses restent en mémoire côté natif ; sinon l'app demande
    de réanalyser le lien.
@@ -219,9 +227,7 @@ Avant une publication Google Play, points bloquants connus :
   mises à jour depuis le 31/08/2026.
 - La mise à jour de yt-dlp à la demande télécharge du code exécutable hors du
   Play Store, ce que les règles Google Play interdisent.
-- Les applications permettant de télécharger depuis YouTube sont généralement
-  refusées par Google Play (et par AdMob). **La prise en charge de YouTube va
-  donc être retirée** de Loady (parser Flutter, `MediaUrls` côté Kotlin, icône
-  de l'accueil) avant la publication sur le Play Store.
+- La prise en charge de YouTube est retirée dans le code de la version 1.17.0.
+  Cela ne suffit pas à valider la conformité ou l'acceptation sur le Play Store.
 
 Utiliser Loady uniquement pour des contenus dont le téléchargement est autorisé.

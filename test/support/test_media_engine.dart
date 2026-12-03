@@ -9,10 +9,10 @@ const testFormat = MediaFormatOption(
   height: 720,
 );
 final testPreview = MediaPreview(
-  sourceUrl: Uri.parse('https://www.youtube.com/watch?v=test'),
+  sourceUrl: Uri.parse('https://www.reddit.com/r/test/comments/abc123/video/'),
   title: 'Vidéo de test',
   author: 'Auteur de test',
-  platform: MediaPlatform.youtube,
+  platform: MediaPlatform.reddit,
   duration: const Duration(seconds: 30),
   formats: const [testFormat],
 );
