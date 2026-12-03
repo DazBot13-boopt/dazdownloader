@@ -96,6 +96,9 @@ class _HomePageState extends ConsumerState<HomePage> {
     if (!mounted) return null;
     final choice = await showModalBottomSheet<_AppChoice>(
       context: context,
+      // The sheet covers the navigation capsule; do not inherit the shell's
+      // extra bottom padding reserved for content behind that capsule.
+      useRootNavigator: true,
       showDragHandle: true,
       builder: (context) => _AppChoiceSheet(platform: platform, apps: apps),
     );

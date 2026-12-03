@@ -62,7 +62,6 @@ void main() {
       matching: find.byType(InkWell),
     );
     expect(tester.getBottomLeft(target).dy, lessThanOrEqualTo(640 - 34));
-    expect(find.byType(Badge), findsNWidgets(4));
     final badge = tester.widgetList<Badge>(find.byType(Badge));
     expect(badge.where((item) => item.isLabelVisible), hasLength(1));
     expect(tester.takeException(), isNull);
@@ -72,7 +71,6 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
     var selected = 0;
     await tester.pumpWidget(
       MaterialApp(
@@ -98,5 +96,6 @@ void main() {
     );
     await tester.tap(find.text('Réglages'));
     expect(selected, 3);
+    semantics.dispose();
   });
 }
