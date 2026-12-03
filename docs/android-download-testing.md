@@ -3,13 +3,15 @@
 Statut : **à exécuter sur appareil**. Les tests automatisés ne prouvent pas
 qu'une plateforme accepte actuellement un lien.
 
-Version visée : `1.13.0+34` ou plus récente.
+Version visée : `1.16.0+41` ou plus récente.
 
 ## Préparation
 
-Récupérer l'APK produit par le workflow GitHub Actions **Build Android APK**
-(artefact `loady-apk-<version>`). Il est **arm64 uniquement** : il ne s'installe
-pas sur un téléphone 32 bits.
+Récupérer l'APK de la [dernière release](https://github.com/DazBot13-boopt/dazdownloader/releases/latest)
+ou celui produit par le workflow GitHub Actions **Build Android APK**.
+Choisir `app-arm64-v8a-release.apk` pour un téléphone ARM 64 bits, ou
+`app-armeabi-v7a-release.apk` pour un téléphone ARM 32 bits. Ces APK ne sont
+pas adaptés aux émulateurs x86/x86_64.
 
 Prévoir de l'espace pour les flux temporaires et le fichier final, puis choisir
 de courtes vidéos publiques dont le téléchargement est autorisé. Ne pas
@@ -17,7 +19,7 @@ versionner d'URL privée, de cookie ou de lien signé.
 
 ```bash
 adb devices
-adb install -r loady-<version>-arm64-v8a.apk
+adb install -r app-arm64-v8a-release.apk
 ```
 
 Si la signature de l'ancienne APK diffère, ne pas désinstaller automatiquement :

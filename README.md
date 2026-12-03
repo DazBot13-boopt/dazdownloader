@@ -39,8 +39,12 @@ Version actuelle : `1.16.0+41` (voir `pubspec.yaml`).
 - En cas d'échec : « Redémarrer le moteur et réessayer » (met à jour yt-dlp) et
   « Copier le diagnostic » (sans lien ni cookie).
 
-Firebase Analytics (statistiques anonymes) et Firebase Cloud Messaging
-(annonces via le sujet `all`) sont intégrés sur Android.
+Firebase Analytics (statistiques d'utilisation associées à un identifiant
+d'installation) et Firebase Cloud Messaging (annonces via le sujet `all`)
+sont intégrés sur Android. L'absence de serveur Loady ne signifie donc pas
+l'absence de services externes. Les événements définis par l'app transmettent
+le domaine de la plateforme, le format, la taille et des codes d'erreur,
+sans le lien complet ; voir la [politique de confidentialité](https://loady-site.vercel.app/confidentialite/).
 
 **Pas de publicité actuellement.** AdMob et Firebase Remote Config ont été
 ajoutés (PR #27) puis retirés (PR #31, 19/10/2026) car l'APK `1.11.1+27`
