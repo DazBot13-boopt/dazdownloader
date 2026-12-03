@@ -14,4 +14,5 @@ URLs, tracking parameters and user content are not stored here.
 
 The two videos were also downloaded as MP4 with the corrected options.
 The override applies to both analysis and download; other platforms retain
-the default extractor selection. On-device validation remains necessary.
+the default extractor selection. Both shared links were subsequently confirmed
+working in the 1.16.2 test APK on Android API 36 on 3 December 2026.
