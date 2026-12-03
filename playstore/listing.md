@@ -23,7 +23,7 @@ Loady · Télécharger vidéos
 ```
 Vidéos publiques Reddit, TikTok, Instagram et autres plateformes, sans compte.
 ```
-(75/80 caractères)
+(78/80 caractères)
 
 ### Description longue (max 4000 caractères)
 ```
@@ -66,7 +66,7 @@ COMMENT ÇA MARCHE
 ━━━━━━━━━━━━━━━━━━━━
 RESPECT DE LA VIE PRIVÉE
 ━━━━━━━━━━━━━━━━━━━━
-Loady ne lit pas tes contacts, ne connaît pas ton numéro, ne te demande ni email ni mot de passe. Les seules données techniques envoyées sont des statistiques d'usage anonymes (via Firebase Analytics) pour corriger les bugs. Détails complets dans notre politique de confidentialité : https://loady-site.vercel.app/#confidentialite
+Loady ne lit pas tes contacts, ne connaît pas ton numéro, ne te demande ni email ni mot de passe. L'app utilise Firebase Analytics pour des statistiques d'usage associées à un identifiant d'installation, et Firebase Cloud Messaging pour les annonces de l'équipe. Détails complets dans notre politique de confidentialité : https://loady-site.vercel.app/#confidentialite
 
 ━━━━━━━━━━━━━━━━━━━━
 UTILISATION RESPONSABLE
