@@ -4,9 +4,12 @@ Application Android (Flutter + Kotlin) qui télécharge en local les **vidéos
 publiques** et leur audio. Pas de compte, pas de serveur Loady, pas de
 synchronisation cloud.
 
-Version du code : `1.17.0+45` (voir `pubspec.yaml`), en préparation pour un
-APK de test retirant YouTube et Reddit. La release publique reste 1.16.2 ; sa correction des liens
-Snapchat Spotlight a été validée sur téléphone le 3 décembre 2026.
+Version publiée : **1.17.0+46**, disponible dans les
+[Releases](https://github.com/DazBot13-boopt/dazdownloader/releases/tag/v1.17.0).
+Cette version comprend la navigation en capsule de verre et le retrait de
+YouTube et Reddit. Les liens partagés Snapchat fonctionnent ; les filigranes
+présents dans les vidéos sources sont conservés. L’APK a été testé sur téléphone
+avant publication le 3 décembre 2026.
 
 > Le dépôt, le package et certains identifiants techniques portent encore
 > l'ancien nom **DAZDOWNLOADER** (`com.dazdownloader.dazdownloader`, canaux
