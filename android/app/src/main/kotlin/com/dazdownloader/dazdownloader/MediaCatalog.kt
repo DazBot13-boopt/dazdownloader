@@ -168,40 +168,33 @@ data class MediaCatalog(
 }
 
 object MediaUrls {
-    private val domains = setOf("reddit.com", "tiktok.com", "instagram.com",
+    private val domains = setOf("tiktok.com", "instagram.com",
         "snapchat.com", "x.com", "twitter.com", "facebook.com", "fb.com",
         "pinterest.com", "pinterest.fr", "threads.net", "threads.com")
-    private val shortDomains = setOf("redd.it", "v.redd.it", "fb.watch", "www.tiktokv.com", "pin.it")
+    private val shortDomains = setOf("fb.watch", "www.tiktokv.com", "pin.it")
 
     private fun host(value: String): String? =
         runCatching { URI(value).host?.lowercase()?.trimEnd('.') }.getOrNull()
 
-    fun isReddit(value: String): Boolean = host(value)?.let {
-        it == "reddit.com" || it.endsWith(".reddit.com") || it in setOf("redd.it", "v.redd.it")
-    } ?: false
-
-    fun isRedditMedia(value: String): Boolean = host(value) in
-        setOf("v.redd.it", "packaged-media.redd.it")
-
-    fun isYouTube(value: String): Boolean = host(value)?.let { name ->
-        listOf("youtube.com", "youtube-nocookie.com", "youtu.be", "googlevideo.com")
-            .any { name == it || name.endsWith(".$it") }
-    } ?: false
+    fun excludedPlatform(value: String): String? = host(value)?.let { name ->
+        when {
+            listOf("youtube.com", "youtube-nocookie.com", "youtu.be", "googlevideo.com")
+                .any { name == it || name.endsWith(".$it") } -> "YouTube"
+            listOf("reddit.com", "redd.it").any { name == it || name.endsWith(".$it") } -> "Reddit"
+            else -> null
+        }
+    }
 
     /**
      * Current Spotlight pages expose MP4 metadata in JSON-LD. The legacy
      * Snapchat extractor expects an older page, while the HTML5 embed
      * extractor guesses "IRZXSOY" from the CDN URL instead of video/mp4.
-     * Reddit posts use only Reddit's extractor, preventing external embeds;
-     * direct Reddit media links use the generic DASH manifest extractor.
-     * These choices apply to both analysis and download.
+     * This applies to both analysis and download for Snapchat only.
      */
     fun extractorOverride(value: String): String? {
         val name = host(value) ?: return null
         return when {
             name == "snapchat.com" || name.endsWith(".snapchat.com") -> "generic"
-            isRedditMedia(value) -> "generic"
-            isReddit(value) -> "Reddit"
             else -> null
         }
     }
@@ -221,7 +214,9 @@ object MediaUrls {
     fun validate(value: String): String {
         val uri = runCatching { URI(value) }.getOrNull()
         val host = uri?.host?.lowercase()?.trimEnd('.')
-        if (isYouTube(value)) throw MediaFailure("unsupported_platform", "YouTube n’est plus pris en charge dans Loady.")
+        excludedPlatform(value)?.let {
+            throw MediaFailure("unsupported_platform", "$it n’est pas pris en charge dans Loady.")
+        }
         if (uri == null || uri.scheme != "https" || uri.userInfo != null ||
             uri.port !in setOf(-1, 443) || host == null ||
             !(host in shortDomains || domains.any { host == it || host.endsWith(".$it") })) {

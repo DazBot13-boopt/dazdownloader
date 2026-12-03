@@ -43,11 +43,6 @@ class MediaUrlParser {
   static MediaPlatform? platformFor(Uri uri) {
     final host = uri.host.toLowerCase().replaceFirst(RegExp(r'\.$'), '');
 
-    if (_matches(host, 'reddit.com') ||
-        host == 'redd.it' ||
-        host == 'v.redd.it') {
-      return MediaPlatform.reddit;
-    }
     if (_matches(host, 'tiktok.com') || host == 'www.tiktokv.com') {
       return MediaPlatform.tiktok;
     }

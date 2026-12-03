@@ -73,13 +73,14 @@ void main() {
     expect(launcher.launched, ['com.twitter.android']);
   });
 
-  testWidgets('Reddit replaces YouTube and opens the installed Reddit app', (
+  testWidgets('removed platforms are absent and TikTok still opens', (
     tester,
   ) async {
-    final launcher = _FakeLauncher({'com.reddit.frontpage': 'Reddit'});
-    await tapPlatform(tester, launcher, 'Reddit');
+    final launcher = _FakeLauncher({'com.zhiliaoapp.musically': 'TikTok'});
+    await tapPlatform(tester, launcher, 'TikTok');
+    expect(find.text('Reddit'), findsNothing);
     expect(find.text('YouTube'), findsNothing);
-    expect(launcher.launched, ['com.reddit.frontpage']);
+    expect(launcher.launched, ['com.zhiliaoapp.musically']);
   });
 
   testWidgets('both editions installed: asks which one to open', (

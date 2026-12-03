@@ -416,13 +416,12 @@ class MediaBridge(
         if (MediaUrls.isTiktokPhotoPost(url)) throw MediaFailure("tiktok_photo_post",
             "Cette publication TikTok est un carrousel de photos. Loady télécharge les vidéos.")
         runtime.ensure(task)
-        val request = request(RedditLinks.resolve(url, task::checkActive)).apply {
+        val request = request(url).apply {
             addOption("--dump-single-json")
             addOption("--skip-download")
         }
         val response = YoutubeDL.execute(request, task.processId, false, null)
         task.checkActive()
-        if (MediaUrls.isReddit(url)) MediaSourcePolicy.requireRedditMedia(org.json.JSONObject(response.out))
         val catalog = MediaCatalog.parse(response.out)
         cache(url, catalog)
         return catalog.toMap() + mapOf("engineVersion" to runtime.version)
@@ -457,7 +456,7 @@ class MediaBridge(
             task.checkActive()
             runtime.ensure(task)
             FFmpeg.init(activity.applicationContext)
-            val request = request(RedditLinks.resolve(url, task::checkActive)).apply {
+            val request = request(url).apply {
                 addOption("--no-simulate")
                 addOption("--newline")
                 addOption("--no-mtime")
@@ -570,10 +569,7 @@ class MediaBridge(
         if ("no space left" in message || "enospc" in message) return MediaFailure("storage_full", "Le stockage est plein. Libère de l’espace et réessaie.")
         val host = runCatching { java.net.URI(url.orEmpty()).host }.getOrNull().orEmpty()
         if (host == "instagram.com" || host.endsWith(".instagram.com")) return InstagramErrors.classify(message)
-        if (url != null && MediaUrls.isReddit(url)) return RedditErrors.classify(message)
         return when {
-            "no space left" in message || "enospc" in message -> MediaFailure("storage_full", "Le stockage est plein. Libère de l’espace et réessaie.")
-            error is SecurityException -> MediaFailure("permission_denied", "Android a refusé l’accès au stockage.")
             listOf("private", "sign in", "login", "log in", "cookies", "authentication").any { it in message } ->
                 MediaFailure("unavailable", "Ce contenu nécessite une connexion ou n’est pas accessible publiquement.")
             "unsupported url" in message -> MediaFailure("unsupported_url", "Ce type de lien n’est pas pris en charge. Utilise le lien direct de la publication vidéo.")

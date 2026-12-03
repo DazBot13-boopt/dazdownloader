@@ -503,7 +503,6 @@ class _PlatformCard extends StatelessWidget {
   final VoidCallback onTap;
 
   FaIconData get _icon => switch (platform) {
-    MediaPlatform.reddit => FontAwesomeIcons.redditAlien,
     MediaPlatform.tiktok => FontAwesomeIcons.tiktok,
     MediaPlatform.instagram => FontAwesomeIcons.instagram,
     MediaPlatform.snapchat => FontAwesomeIcons.snapchat,
@@ -514,7 +513,6 @@ class _PlatformCard extends StatelessWidget {
   };
 
   Color _color(bool isDark) => switch (platform) {
-    MediaPlatform.reddit => const Color(0xFFFF4500),
     MediaPlatform.tiktok => isDark ? Colors.white : const Color(0xFF010101),
     MediaPlatform.instagram => const Color(0xFFE1306C),
     MediaPlatform.snapchat => const Color(0xFFFFCC00),

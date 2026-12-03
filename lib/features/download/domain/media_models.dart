@@ -1,5 +1,4 @@
 enum MediaPlatform {
-  reddit,
   tiktok,
   instagram,
   snapchat,
@@ -11,7 +10,6 @@ enum MediaPlatform {
 
 extension MediaPlatformDetails on MediaPlatform {
   String get label => switch (this) {
-    MediaPlatform.reddit => 'Reddit',
     MediaPlatform.tiktok => 'TikTok',
     MediaPlatform.instagram => 'Instagram',
     MediaPlatform.snapchat => 'Snapchat',
@@ -25,7 +23,6 @@ extension MediaPlatformDetails on MediaPlatform {
   /// home screen opens whichever is installed and asks when there are two.
   /// Keep in sync with the `<queries>` of AndroidManifest.xml.
   List<String> get appPackages => switch (this) {
-    MediaPlatform.reddit => const ['com.reddit.frontpage'],
     MediaPlatform.tiktok => const [
       'com.zhiliaoapp.musically',
       'com.ss.android.ugc.trill',
@@ -49,7 +46,6 @@ extension MediaPlatformDetails on MediaPlatform {
   /// Home page of the platform, opened in a browser when none of its apps is
   /// installed.
   Uri get homeUrl => Uri.parse(switch (this) {
-    MediaPlatform.reddit => 'https://www.reddit.com',
     MediaPlatform.tiktok => 'https://www.tiktok.com',
     MediaPlatform.instagram => 'https://www.instagram.com',
     MediaPlatform.snapchat => 'https://www.snapchat.com',
@@ -60,7 +56,7 @@ extension MediaPlatformDetails on MediaPlatform {
   });
 }
 
-/// "Reddit, TikTok, … ou Threads": built from the enum so every message
+/// "TikTok, Instagram, … ou Threads": built from the enum so every message
 /// stays in sync when a platform is added.
 String get supportedPlatformsLabel {
   final labels = [for (final platform in MediaPlatform.values) platform.label];

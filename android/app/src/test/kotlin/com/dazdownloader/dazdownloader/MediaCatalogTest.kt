@@ -242,8 +242,8 @@ class MediaCatalogTest {
         assertTrue(MediaCatalog.parse(json).formats.isNotEmpty())
     }
 
-    @Test fun onlyHttpsUrlsOfTheSixPlatformsAreAccepted() {
-        for (url in listOf("https://redd.it/abc", "https://m.reddit.com/comments/abc/",
+    @Test fun onlyHttpsUrlsOfSupportedPlatformsAreAccepted() {
+        for (url in listOf("https://www.tiktok.com/@a/video/1", "https://m.instagram.com/reel/abc",
             "https://vm.tiktok.com/abc", "https://instagram.com/reel/abc",
             "https://snapchat.com/spotlight/abc", "https://x.com/a/status/1",
             "https://fb.watch/abc")) assertEquals(url, MediaUrls.validate(url))

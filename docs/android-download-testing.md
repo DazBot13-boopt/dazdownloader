@@ -3,7 +3,7 @@
 Statut : **à exécuter sur appareil**. Les tests automatisés ne prouvent pas
 qu'une plateforme accepte actuellement un lien.
 
-Version visée : `1.17.0+44` ou plus récente.
+Version visée : `1.17.0+45` ou plus récente.
 
 ## Préparation
 
@@ -34,7 +34,6 @@ Toutes les lignes sont encore **non vérifiées sur appareil**.
 
 | Plateforme | Aperçu réel | Vidéo enregistrée et lisible | MP3 si audio présent |
 | --- | --- | --- | --- |
-| Reddit / redd.it / v.redd.it (vidéo native publique) | À tester | À tester | À tester |
 | TikTok / lien court vm.tiktok.com | À tester | À tester | À tester |
 | Instagram Reel | À tester | À tester | À tester |
 | Snapchat Spotlight public | À tester | À tester | À tester |
@@ -81,15 +80,13 @@ Toutes les lignes sont encore **non vérifiées sur appareil**.
 - « Redémarrer le moteur et réessayer » depuis un écran d'erreur.
 - « Copier le diagnostic » : ne contient ni lien ni cookie.
 
-## Remplacement de YouTube par Reddit
+## Plateformes retirées
 
-- Reddit apparaît à la place de YouTube ; toucher la carte ouvre Reddit si installé.
-- Liens Reddit `/comments/`, `redd.it`, partages `/s/` et vidéos `v.redd.it` : tester séparément.
-- Vérifier un MP4 avec son et l’extraction MP3 lorsque la vidéo possède une piste audio.
-- Les liens YouTube, Shorts et `youtu.be` sont refusés avant analyse.
-- Une publication Reddit qui renvoie vers YouTube ou un autre hébergeur est refusée.
-- En cas de 403, 429 ou demande de connexion Reddit : erreur explicite, aucun faux succès.
-- L’accès Reddit depuis l’environnement de développement a été refusé en 403 le 3 décembre 2026 ; la recette sur téléphone reste nécessaire.
+- YouTube et Reddit n'apparaissent plus dans la grille des sept plateformes.
+- Les liens YouTube, Shorts, `youtu.be`, publications Reddit, partages `/s/`, `redd.it` et `v.redd.it` sont refusés avant analyse.
+- Les médias extraits de YouTube ou Reddit via une autre plateforme sont également refusés.
+- Vérifier l'ouverture d'une application restante, ainsi qu'une analyse, un MP4 avec son et un MP3.
+- Vérifier qu'un des liens Snapchat validés en 1.16.2 fonctionne toujours.
 
 ## Fonctions de l'app
 

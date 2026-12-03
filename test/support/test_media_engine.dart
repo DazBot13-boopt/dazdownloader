@@ -9,10 +9,10 @@ const testFormat = MediaFormatOption(
   height: 720,
 );
 final testPreview = MediaPreview(
-  sourceUrl: Uri.parse('https://www.reddit.com/r/test/comments/abc123/video/'),
+  sourceUrl: Uri.parse('https://www.tiktok.com/@user/video/12345'),
   title: 'Vidéo de test',
   author: 'Auteur de test',
-  platform: MediaPlatform.reddit,
+  platform: MediaPlatform.tiktok,
   duration: const Duration(seconds: 30),
   formats: const [testFormat],
 );

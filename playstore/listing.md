@@ -3,7 +3,7 @@
 Tout ce qu'il faut taper dans Play Console → Store listing. Les champs
 sont dans l'ordre que Google te présente.
 
-> **Brouillon pour `1.17.0+44`, à valider sur téléphone** : vidéos uniquement, aucune publicité.
+> **Brouillon pour `1.17.0+45`, à valider sur téléphone** : vidéos uniquement, aucune publicité.
 > Avant dépôt, voir les points bloquants dans `README.md` (API 36, mise à
 > jour de yt-dlp à la demande) et la décision de distribution dans
 > `dazplan.md`. Le site et l'URL de confidentialité ci-dessous sont ceux
@@ -21,9 +21,9 @@ Loady · Télécharger vidéos
 
 ### Description courte (max 80 caractères)
 ```
-Vidéos publiques Reddit, TikTok, Instagram et autres plateformes, sans compte.
+Vidéos publiques TikTok, Instagram, Snapchat et autres plateformes, sans compte.
 ```
-(78/80 caractères)
+(80/80 caractères)
 
 ### Description longue (max 4000 caractères)
 ```
@@ -34,7 +34,6 @@ Colle un lien, choisis la qualité, télécharge. Tout se passe sur ton téléph
 ━━━━━━━━━━━━━━━━━━━━
 PLATEFORMES PRISES EN CHARGE
 ━━━━━━━━━━━━━━━━━━━━
-• Reddit — vidéos publiques hébergées directement sur Reddit, sans connexion
 • TikTok — vidéos (y compris les liens courts vm.tiktok.com)
 • Instagram — Reels, posts
 • Snapchat — Spotlight
@@ -58,7 +57,7 @@ POURQUOI LOADY
 ━━━━━━━━━━━━━━━━━━━━
 COMMENT ÇA MARCHE
 ━━━━━━━━━━━━━━━━━━━━
-1. Copie l'URL depuis l'app source (Reddit, TikTok…)
+1. Copie l'URL depuis l'app source (TikTok, Instagram…)
 2. Ouvre Loady — colle le lien, l'app détecte la plateforme
 3. Choisis la qualité
 4. Télécharge — le fichier est enregistré dans Téléchargements (ou le dossier de ton choix)
@@ -93,8 +92,8 @@ Site : https://loady-site.vercel.app
 
 ### Captures à prendre sur ton tel (dans l'ordre pour le story-telling)
 1. **Home** — hero "Ton contenu. Ton appareil. Tes règles." + champ URL
-2. **Grille des 8 plateformes** (scroll bas du home)
-3. **Résultat d'analyse** — après avoir collé un lien Reddit, l'écran qui liste les qualités
+2. **Grille des 7 plateformes** (scroll bas du home)
+3. **Résultat d'analyse** — après avoir collé un lien TikTok, l'écran qui liste les qualités
 4. **Téléchargement en cours** — barre de progression
 5. **Historique** — avec quelques items
 6. **Réglages** — thème Clair / Sombre / Système et lien « L'équipe Loady »

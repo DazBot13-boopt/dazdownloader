@@ -6,23 +6,23 @@ import 'package:dazdownloader/features/download/domain/media_url_parser.dart';
 void main() {
   test('normalizes public network URLs to HTTPS and removes fragments', () {
     expect(
-      MediaUrlParser.parse('http://redd.it/abc#fragment').toString(),
-      'https://redd.it/abc',
+      MediaUrlParser.parse('http://vm.tiktok.com/abc#fragment').toString(),
+      'https://vm.tiktok.com/abc',
     );
-    expect(MediaUrlParser.parse('https://reddit.com:9000/comments/abc'), isNull);
+    expect(MediaUrlParser.parse('https://tiktok.com:9000/video/abc'), isNull);
     expect(
-      MediaUrlParser.parse('https://user:pass@reddit.com/comments/abc'),
+      MediaUrlParser.parse('https://user:pass@tiktok.com/video/abc'),
       isNull,
     );
     expect(
-      MediaUrlParser.parse('https://reddit.com.evil.example/comments/abc'),
+      MediaUrlParser.parse('https://tiktok.com.evil.example/video/abc'),
       isNull,
     );
   });
 
   test('detects supported platform URLs', () {
     expect(
-      MediaUrlParser.parse('https://www.reddit.com/r/test/comments/abc123/video/'),
+      MediaUrlParser.parse('https://www.tiktok.com/@user/video/12345'),
       isNotNull,
     );
     expect(
@@ -63,7 +63,7 @@ void main() {
     expect(MediaUrlParser.parse('file:///tmp/video.mp4'), isNull);
   });
 
-  test('accepts public Reddit post and share links', () {
+  test('rejects Reddit post, share and native video links', () {
     for (final link in [
       'https://www.reddit.com/r/videos/comments/abc123/title/',
       'https://old.reddit.com/comments/abc123/',
@@ -71,9 +71,7 @@ void main() {
       'https://redd.it/abc123',
       'https://v.redd.it/native123',
     ]) {
-      final uri = MediaUrlParser.parse(link);
-      expect(uri, isNotNull, reason: link);
-      expect(MediaUrlParser.platformFor(uri!), MediaPlatform.reddit);
+      expect(MediaUrlParser.parse(link), isNull, reason: link);
     }
   });
 
@@ -98,7 +96,7 @@ void main() {
   test('error messages name every supported platform', () {
     expect(
       supportedPlatformsLabel,
-      'Reddit, TikTok, Instagram, Snapchat, X, Facebook, Pinterest ou Threads',
+      'TikTok, Instagram, Snapchat, X, Facebook, Pinterest ou Threads',
     );
   });
 }

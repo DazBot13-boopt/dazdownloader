@@ -34,11 +34,14 @@ void main() {
     expect(engine.resolveCalls, 0);
   });
 
-  test('YouTube links never start analysis or a download', () async {
+  test('YouTube and Reddit links never start analysis or a download', () async {
     for (final link in [
       'https://www.youtube.com/watch?v=test',
       'https://youtu.be/test',
       'https://m.youtube.com/shorts/test',
+      'https://www.reddit.com/r/videos/s/shared',
+      'https://redd.it/abc123',
+      'https://v.redd.it/native123',
     ]) {
       await controller.resolve(link);
       expect(state().status, DownloadStatus.failed);
@@ -172,7 +175,7 @@ void main() {
   );
 
   test('an interrupted analysis is offered again, never relaunched', () async {
-    const savedUrl = 'https://www.reddit.com/r/test/comments/abc123/video/';
+    const savedUrl = 'https://www.tiktok.com/@user/video/12345';
     final store = _MemorySessionStore(savedUrl);
     final restoredContainer = ProviderContainer(
       overrides: [

@@ -4,8 +4,8 @@ Application Android (Flutter + Kotlin) qui télécharge en local les **vidéos
 publiques** et leur audio. Pas de compte, pas de serveur Loady, pas de
 synchronisation cloud.
 
-Version du code : `1.17.0+44` (voir `pubspec.yaml`), en préparation pour un
-APK de test Reddit. La release publique reste 1.16.2 ; sa correction des liens
+Version du code : `1.17.0+45` (voir `pubspec.yaml`), en préparation pour un
+APK de test retirant YouTube et Reddit. La release publique reste 1.16.2 ; sa correction des liens
 Snapchat Spotlight a été validée sur téléphone le 3 décembre 2026.
 
 > Le dépôt, le package et certains identifiants techniques portent encore
@@ -15,7 +15,7 @@ Snapchat Spotlight a été validée sur téléphone le 3 décembre 2026.
 
 ## Fonctionnalités
 
-- Plateformes reconnues : **Reddit, TikTok, Instagram, Snapchat, X, Facebook,
+- Plateformes reconnues : **TikTok, Instagram, Snapchat, X, Facebook,
   Pinterest, Threads**. Reconnaître un domaine ne garantit pas que tous ses
   contenus sont téléchargeables : cela dépend des extracteurs yt-dlp et des
   restrictions de chaque plateforme.
@@ -23,14 +23,8 @@ Snapchat Spotlight a été validée sur téléphone le 3 décembre 2026.
   refusés avec un message explicite. Playlists, publications multi-médias,
   directs en cours et contenus protégés (DRM) sont refusés ; les replays
   terminés sont acceptés.
-- **Reddit** : vidéos natives publiques sans compte, liens de publications,
-  liens courts `redd.it`, partages `/s/` et vidéos `v.redd.it`. Les publications
-  renvoyant vers un autre hébergeur sont refusées. Un refus anonyme de Reddit
-  (403, 429 ou connexion requise) est affiché explicitement ; l'accès depuis
-  l'environnement de développement était refusé le 3 décembre 2026 et reste
-  à valider sur téléphone.
-- **YouTube n'est plus pris en charge**, y compris ses liens courts, Shorts
-  et les vidéos YouTube intégrées à une publication d'une autre plateforme.
+- **YouTube et Reddit ne sont pas pris en charge**, y compris leurs liens
+  courts et les médias intégrés à une publication d'une autre plateforme.
 - Formats proposés : **MP4** (H.264 privilégié) et **MP3**. Seules les résolutions réellement disponibles
   sont proposées ; la taille n'est affichée que si elle est connue.
 - La piste audio **originale** est conservée (pas de piste doublée).
@@ -227,7 +221,7 @@ Avant une publication Google Play, points bloquants connus :
   mises à jour depuis le 31/08/2026.
 - La mise à jour de yt-dlp à la demande télécharge du code exécutable hors du
   Play Store, ce que les règles Google Play interdisent.
-- La prise en charge de YouTube est retirée dans le code de la version 1.17.0.
+- La prise en charge de YouTube et Reddit est retirée dans le code de la version 1.17.0.
   Cela ne suffit pas à valider la conformité ou l'acceptation sur le Play Store.
 
 Utiliser Loady uniquement pour des contenus dont le téléchargement est autorisé.
