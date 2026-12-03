@@ -176,6 +176,7 @@ class _HomePageState extends ConsumerState<HomePage> {
 
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: LayoutBuilder(
           builder: (context, constraints) {
             final horizontalPadding = constraints.maxWidth >= 720 ? 40.0 : 20.0;
@@ -186,7 +187,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                 horizontalPadding,
                 24,
                 horizontalPadding,
-                32,
+                32 + MediaQuery.paddingOf(context).bottom,
               ),
               child: Center(
                 child: ConstrainedBox(

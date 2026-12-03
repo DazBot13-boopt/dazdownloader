@@ -225,7 +225,9 @@ class _HistoryPageState extends State<HistoryPage> {
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+                padding: EdgeInsets.fromLTRB(
+                  20, 12, 20, 32 + MediaQuery.paddingOf(context).bottom,
+                ),
                 itemCount: _items.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 10),
                 itemBuilder: (context, index) {

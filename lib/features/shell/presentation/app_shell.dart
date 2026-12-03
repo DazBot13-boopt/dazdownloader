@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../download/domain/media_url_parser.dart';
 import '../../download/presentation/download_controller.dart';
+import 'glass_navigation_bar.dart';
 
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.location, required this.child});
@@ -99,9 +100,11 @@ class _AppShellState extends ConsumerState<AppShell> {
       );
     });
     return Scaffold(
+      extendBody: true,
       body: widget.child,
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: GlassNavigationBar(
         selectedIndex: _selectedIndex,
+        analysisBusy: analysis.isBusy,
         onDestinationSelected: (index) {
           switch (index) {
             case 1:
@@ -114,32 +117,6 @@ class _AppShellState extends ConsumerState<AppShell> {
               context.go('/');
           }
         },
-        destinations: [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Accueil',
-          ),
-          NavigationDestination(
-            icon: analysis.isBusy
-                ? const Badge(smallSize: 8, child: Icon(Icons.manage_search))
-                : const Icon(Icons.manage_search),
-            selectedIcon: analysis.isBusy
-                ? const Badge(smallSize: 8, child: Icon(Icons.manage_search))
-                : const Icon(Icons.manage_search),
-            label: 'Analyse',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history),
-            label: 'Historique',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.tune_outlined),
-            selectedIcon: Icon(Icons.tune),
-            label: 'Réglages',
-          ),
-        ],
       ),
     );
   }

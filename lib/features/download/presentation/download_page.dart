@@ -62,7 +62,9 @@ class _DownloadPageState extends ConsumerState<DownloadPage> {
           : state.status == DownloadStatus.idle
           ? const _NoUrlState()
           : ListView(
-              padding: const EdgeInsets.all(24),
+              padding: EdgeInsets.fromLTRB(
+                24, 24, 24, 24 + MediaQuery.paddingOf(context).bottom,
+              ),
               children: [
                 _TransferStatus(state: state),
                 if (!state.isBusy && state.url != null)
@@ -140,7 +142,9 @@ class _PreviewContentState extends ConsumerState<_PreviewContent> {
     final selected = formats[_selectedIndex.clamp(0, formats.length - 1)];
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+      padding: EdgeInsets.fromLTRB(
+        20, 12, 20, 32 + MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         _PreviewArtwork(thumbnailUrl: preview.thumbnailUrl),
         const SizedBox(height: 18),
