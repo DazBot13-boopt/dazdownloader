@@ -397,6 +397,7 @@ class MediaBridge(
 
     private fun request(url: String): YoutubeDLRequest = YoutubeDLRequest(url).apply {
         addOption("--ignore-config")
+        MediaUrls.extractorOverride(url)?.let { addOption("--use-extractors", it) }
         addOption("--no-playlist")
         // Bound collection extraction, then explicitly reject collection metadata.
         addOption("--playlist-items", "1")

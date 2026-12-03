@@ -105,6 +105,43 @@ class MediaCatalogTest {
         assertEquals("no_formats", error.code)
     }
 
+    private fun snapchatFixture(name: String): String =
+        requireNotNull(javaClass.getResourceAsStream("/snapchat/$name.json"))
+            .bufferedReader().use { it.readText() }
+
+    @Test fun snapchatHtml5MetadataReproducesTheReportedNoFormatsFailure() {
+        val error = assertThrows(MediaFailure::class.java) {
+            MediaCatalog.parse(snapchatFixture("html5"))
+        }
+        assertEquals("no_formats", error.code)
+    }
+
+    @Test fun snapchatGenericMetadataOffersTheActualMp4AndResolution() {
+        val catalog = MediaCatalog.parse(snapchatFixture("generic"))
+        val video = catalog.formats.single { it.extension == "mp4" }
+        assertEquals("mp4-960", video.id)
+        assertEquals(960, video.height)
+        assertEquals("0", video.selector)
+        assertEquals("video/mp4", video.mimeType)
+        assertEquals("0", catalog.formats.single { it.extension == "mp3" }.selector)
+    }
+
+    @Test fun snapchatExtractorOverrideCoversSharedAndCanonicalLinksOnly() {
+        for (url in listOf("https://snapchat.com/t/example",
+            "https://www.snapchat.com/spotlight/example",
+            "https://www.snapchat.com/@creator/spotlight/example",
+            "https://WWW.SNAPCHAT.COM./t/example")) {
+            assertEquals(url, "generic", MediaUrls.extractorOverride(url))
+        }
+        for (url in listOf("https://snapchat.com.example.org/t/example",
+            "https://notsnapchat.com/t/example", "https://youtube.com/watch?v=example",
+            "https://www.tiktok.com/@a/video/123", "https://instagram.com/reel/example",
+            "https://x.com/a/status/1", "https://facebook.com/watch/123",
+            "https://pinterest.com/pin/123", "https://threads.net/@a/post/123", "invalid")) {
+            assertNull(url, MediaUrls.extractorOverride(url))
+        }
+    }
+
     @Test fun collectionsLiveAndDrmFailExplicitly() {
         for ((field, value, code) in listOf(
             Triple("_type", "playlist", "collection"),

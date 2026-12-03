@@ -4,7 +4,8 @@ Application Android (Flutter + Kotlin) qui télécharge en local les **vidéos
 publiques** et leur audio. Pas de compte, pas de serveur Loady, pas de
 synchronisation cloud.
 
-Version actuelle : `1.16.0+41` (voir `pubspec.yaml`).
+Version du code : `1.16.2+43` (voir `pubspec.yaml`). Cette correction Snapchat
+est à valider sur téléphone avant publication d'une nouvelle release.
 
 > Le dépôt, le package et certains identifiants techniques portent encore
 > l'ancien nom **DAZDOWNLOADER** (`com.dazdownloader.dazdownloader`, canaux

@@ -1,0 +1,18 @@
+{
+  "extractor": "generic",
+  "title": "Public Spotlight video",
+  "width": 540,
+  "height": 960,
+  "formats": [
+    {
+      "format_id": "0",
+      "url": "https://cdn.example.org/video.27.IRZXSOY",
+      "ext": "mp4",
+      "width": 540,
+      "height": 960,
+      "vcodec": null,
+      "acodec": null,
+      "protocol": "https"
+    }
+  ]
+}

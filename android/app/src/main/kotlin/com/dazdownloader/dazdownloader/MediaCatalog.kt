@@ -141,6 +141,18 @@ object MediaUrls {
     private val shortDomains = setOf("youtu.be", "fb.watch", "www.tiktokv.com", "pin.it")
 
     /**
+     * Current Spotlight pages expose MP4 metadata in JSON-LD. The legacy
+     * Snapchat extractor expects an older page, while the HTML5 embed
+     * extractor guesses "IRZXSOY" from the CDN URL instead of video/mp4.
+     * Limit this override to Snapchat, for both analysis and download.
+     */
+    fun extractorOverride(value: String): String? {
+        val host = runCatching { URI(value).host?.lowercase()?.trimEnd('.') }.getOrNull()
+            ?: return null
+        return if (host == "snapchat.com" || host.endsWith(".snapchat.com")) "generic" else null
+    }
+
+    /**
      * TikTok mints /photo/ links only for image carousels. Loady downloads
      * videos, so such a link is refused with its own reason instead of
      * reaching an engine that can only call it unsupported.

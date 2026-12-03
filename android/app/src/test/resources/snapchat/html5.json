@@ -1,0 +1,14 @@
+{
+  "extractor": "html5",
+  "title": "Public Spotlight video",
+  "formats": [
+    {
+      "format_id": "0",
+      "url": "https://cdn.example.org/video.27.IRZXSOY",
+      "ext": "IRZXSOY",
+      "vcodec": null,
+      "acodec": null,
+      "protocol": "https"
+    }
+  ]
+}
